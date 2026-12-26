@@ -257,7 +257,7 @@
       .edit-old, .edit-new { animation: none !important; }
       .edit-slot { height: auto; overflow: visible; }
       .edit-old, .edit-new { position: static; opacity: 1; transform: none; }
-      .edit-old { margin-bottom: 2px; opacity: .55; }
+      .edit-old { margin-bottom: 2px; }
       .edit-old .strike::after { transform: scaleX(1); }
       .tr-line, .out { opacity: 1; animation: none !important; }
       .call-demo.is-live .call-wave i { animation: none !important; transform: scaleY(.5); }
@@ -504,34 +504,35 @@
     ============================================================ */
     @media (prefers-color-scheme: dark) {
       :root { --accent: #F08C7B; }
-      body.bg-paper, .bg-paper { background-color: #121815; }
-      body, .text-forest-dark, .h2, .h3, .hero-title, .edit-new, .about-text p, .route-what { color: #E7ECE8; }
-      .text-muted, .intro, .aside, .step-time, .edit-old, .lang-toggle span:not(.active) { color: #AEB9B2; }
-      section.bg-white { background-color: #18201C; }
-      .lang-toggle { border-color: rgba(231,236,232,.3); }
-      .lang-toggle span:not(.active):hover, #site-nav nav a:hover { color: #fff; }
-      #site-nav nav a::after { background: #E7ECE8; }
-      html.frost #site-nav { background: rgba(18,24,21,.35); }
-      html.frost #site-nav.scrolled { background: rgba(18,24,21,.85); box-shadow: 0 1px 0 rgba(231,236,232,.08); }
-      .btn-cta { background: #3B7A64; }
-      .btn-cta:hover { background: #4A8C75; }
-      .lang-toggle span.active { background: #3B7A64; }
-      .text-link, .work-links a { text-decoration-color: var(--accent); }
-      .text-link:hover, .work-links a:hover { color: var(--accent); }
-      .edit-old .strike::after { background: var(--accent); }
-      .edit, .edit-row, .offer, .offer:last-child, .works + .aside { border-color: rgba(231,236,232,.16); }
-      .step { border-top-color: #E7ECE8; }
-      .step .h3::before, .step-free { color: var(--accent); }
-      .terrain::before { background: #9CC4B2; opacity: .26; }
-      .terrain-left::before, .terrain-low::before { opacity: .2; }
-      .terrain-light::before { background: #fff; opacity: .14; }
-      .hero-paper::after { background: linear-gradient(rgba(18,24,21,0), #121815); }
-      .stage-dark { background: #0D1210; }
-      section.bg-forest { background-color: #234B3E; }
-      .site-footer { background: #0D1210; }
-      .work-shot { box-shadow: 0 0 0 1px rgba(231,236,232,.1); }
-      .portrait { box-shadow: 0 0 0 1px rgba(231,236,232,.1); }
-      .copy-mail { color: #AEB9B2; border-color: rgba(231,236,232,.25); }
+      :root body.bg-paper, :root .bg-paper { background-color: #121815; }
+      :root body, :root .text-forest-dark, :root .h2, :root .h3, :root .hero-title, :root .edit-new, :root .about-text p, :root .route-what { color: #E7ECE8; }
+      :root .text-muted, :root .intro, :root .aside, :root .step-time, :root .edit-old, :root .lang-toggle span:not(.active) { color: #AEB9B2; }
+      :root section.bg-white { background-color: #18201C; }
+      :root .lang-toggle { border-color: rgba(231,236,232,.3); }
+      :root .lang-toggle span:not(.active):hover, :root #site-nav nav a:hover { color: #fff; }
+      :root #site-nav nav a::after { background: #E7ECE8; }
+      :root.frost #site-nav { background: rgba(18,24,21,.35); }
+      :root.frost #site-nav.scrolled { background: rgba(18,24,21,.85); box-shadow: 0 1px 0 rgba(231,236,232,.08); }
+      :root .btn-cta { background: #3B7A64; }
+      :root .btn-cta:hover { background: #4A8C75; }
+      :root .lang-toggle span.active { background: #3B7A64; }
+      :root .text-link, :root .work-links a { text-decoration-color: var(--accent); }
+      :root .text-link:hover, :root .work-links a:hover { color: var(--accent); }
+      :root .edit-old .strike::after { background: var(--accent); }
+      :root .edit, :root .edit-row, :root .offer, :root .offer:last-child, :root .works + .aside { border-color: rgba(231,236,232,.16); }
+      :root .step { border-top-color: #E7ECE8; }
+      :root .step .h3::before, :root .step-free { color: var(--accent); }
+      :root .terrain::before { background: #9CC4B2; opacity: .26; }
+      :root .terrain-left::before, :root .terrain-low::before { opacity: .2; }
+      :root .terrain-light::before { background: #fff; opacity: .14; }
+      :root .hero-paper::after { background: linear-gradient(rgba(18,24,21,0), #121815); }
+      :root .stage-dark { background: #0D1210; }
+      :root section.bg-forest { background-color: #234B3E; }
+      :root .site-footer { background: #0D1210; }
+      :root .work-shot { box-shadow: 0 0 0 1px rgba(231,236,232,.1); }
+      :root .portrait { box-shadow: 0 0 0 1px rgba(231,236,232,.1); }
+      :root .copy-mail { color: #AEB9B2; border-color: rgba(231,236,232,.25); }
+      :root .mobile-bar { background-color: #18201C; border-top-color: rgba(231,236,232,.14); }
     }
   </style>
 </head>
@@ -869,7 +870,7 @@
           <h3 class="h3">Receptionisten</h3>
           <div class="work-body">
           <p>Nordic Flow Plumbing är en påhittad rörmokare i Piteå. Receptionisten är på riktigt. Fråga om tjänster eller öppettider, lämna ett påhittat namn och nummer och se hur det landar hos ägaren.</p>
-          <p>En första version åt dig skulle se ut ungfär så här, fast med dina tider och tjänster.</p>
+          <p>En första version åt dig skulle se ut ungefär så här, fast med dina tider och tjänster.</p>
           <p class="work-links">
             <a href="https://ai-receptionist-demo.yahya-shehabi01.workers.dev" target="_blank" rel="noopener noreferrer">Prata med den</a>
             <a href="https://github.com/Yahya-Shihabe/ai-receptionist-demo" target="_blank" rel="noopener noreferrer">Läs koden</a>
@@ -1080,7 +1081,7 @@
 </footer>
 
 <!-- Mobile sticky CTA (shared) -->
-<div class="lang-section fixed bottom-0 inset-x-0 md:hidden z-40 bg-white border-t border-slate-200 px-5 py-3" data-lang="both">
+<div class="lang-section mobile-bar fixed bottom-0 inset-x-0 md:hidden z-40 bg-white border-t border-slate-200 px-5 py-3" data-lang="both">
   <a id="mobile-cta" href="#contact" class="btn-cta btn-cta-sm w-full justify-center" data-i18n="nav.ctaMobile">Boka samtal</a>
 </div>
 
@@ -1510,13 +1511,15 @@ Cal("ui", {
   var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- D1 · a pen draws under the underlined words ----------
-     Once, about half a second after the headline has faded in. Each rendered
-     line is drawn in turn at the same speed, so a wrap never changes the pace. */
+     The line follows the scroll: it starts as the page moves and is complete
+     once the visitor has scrolled about a third of the screen. The pen eases
+     towards the scroll position each frame, so a flick of the wheel draws a
+     smooth stroke instead of a jump. Scrolling back up retraces it. The page
+     itself is never held in place. */
   var NS = 'http://www.w3.org/2000/svg';
   var hosts = [].slice.call(document.querySelectorAll('.ink-host'));
   var strokes = [];
-  var drawn = {};
-  var SPEED = 900;   /* px per second */
+  var cur = 0, target = 0, ticking = false;
 
   function buildInk(host) {
     var em = host.querySelector('.ink-em');
@@ -1580,41 +1583,63 @@ Cal("ui", {
     });
   }
 
-  function drawInk(animate) {
-    strokes = [];
-    shownHosts().forEach(buildInk);
+  function range() { return Math.max(140, (window.innerHeight || 800) * 0.32); }
+  function readTarget() {
+    if (REDUCE) return 1;
+    var p = (window.pageYOffset || document.documentElement.scrollTop || 0) / range();
+    return p < 0 ? 0 : p > 1 ? 1 : p;
+  }
+
+  function paint(p) {
     strokes.forEach(function (st) {
-      var delay = animate ? 0.55 : 0;
-      st.paths.forEach(function (p, i) {
-        var len = st.lens[i];
-        if (!animate) { p.style.strokeDashoffset = '0px'; p.style.opacity = '1'; return; }
-        var dur = Math.max(0.35, len / SPEED);
-        p.style.opacity = '1';
-        p.style.transition = 'stroke-dashoffset ' + dur.toFixed(2) + 's cubic-bezier(.55,.1,.35,1) ' + delay.toFixed(2) + 's';
-        delay += dur;
-        requestAnimationFrame(function () { requestAnimationFrame(function () { p.style.strokeDashoffset = '0px'; }); });
+      var left = st.total * p;
+      st.paths.forEach(function (path, i) {
+        var len = st.lens[i], own = Math.min(Math.max(left, 0), len);
+        left -= len;
+        path.style.strokeDashoffset = (len - own).toFixed(2) + 'px';
+        path.style.opacity = own > 0.5 ? '1' : '0';
       });
     });
-    if (strokes.length) drawn[html.lang] = true;
+  }
+
+  function frame() {
+    var d = target - cur;
+    cur = Math.abs(d) < 0.002 ? target : cur + d * 0.16;
+    paint(cur);
+    if (cur !== target) requestAnimationFrame(frame); else ticking = false;
+  }
+  function onScroll() {
+    target = readTarget();
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+  }
+
+  function rebuild() {
+    strokes = [];
+    shownHosts().forEach(buildInk);
+    paint(cur);
   }
 
   var started = false;
-  function start() { if (started) return; started = true; drawInk(!REDUCE); }
+  function start() {
+    if (started) return;
+    started = true;
+    rebuild();
+    cur = target = readTarget();   /* opened part-way down the page: draw at once */
+    paint(cur);
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
   setTimeout(start, 1200);
+  window.addEventListener('scroll', onScroll, { passive: true });
 
-  var inkTimer;
-  var lastW = window.innerWidth;
+  var inkTimer, lastW = window.innerWidth;
   window.addEventListener('resize', function () {
     if (window.innerWidth === lastW) return;   /* phones fire resize when the address bar moves */
     lastW = window.innerWidth;
     clearTimeout(inkTimer);
-    inkTimer = setTimeout(function () { drawInk(false); }, 150);
+    inkTimer = setTimeout(rebuild, 150);
   });
-  /* only a real language change redraws; the boot call before the fonts are in is ignored */
   document.addEventListener('motion:lang', function () {
-    if (!started) return;
-    setTimeout(function () { drawInk(!REDUCE && !drawn[html.lang]); }, 40);
+    if (started) setTimeout(rebuild, 40);
   });
 
   /* the frosted nav, on by default */
