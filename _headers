@@ -1,3 +1,7 @@
+/
+  Link: </assets/tailwind.css>; rel=preload; as=style
+  Link: </assets/fonts/familjen-grotesk.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -5,7 +9,4 @@
   Cache-Control: public, max-age=604800
 
 /assets/*.webp
-  Cache-Control: public, max-age=604800
-
-/assets/*.jpg
   Cache-Control: public, max-age=604800
