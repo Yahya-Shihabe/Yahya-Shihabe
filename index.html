@@ -37,34 +37,15 @@
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#F4F6F2',
-            forest: '#2D5F4E',
-            'forest-dark': '#1F2A24',
-            'forest-deep': '#1A3D31',
-            falu: '#96281B',
-            muted: '#4B5650',
-          },
-          fontFamily: {
-            sans: ['"Familjen Grotesk"', 'sans-serif'],
-          },
-        },
-      },
-    }
-  </script>
+  <link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin />
 
   <style>
+    @font-face {
+      font-family: 'Familjen Grotesk';
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("assets/fonts/familjen-grotesk.woff2") format("woff2");
+    }
     html { scroll-behavior: smooth; }
 
     /* Scroll reveal: short travel, long soft ease. Only hidden once JS runs. */
@@ -202,11 +183,14 @@
     .call-card { background: rgba(255,255,255,.055); border: 1px solid rgba(244,246,242,.16); border-radius: 15px; padding: 15px 17px 17px; }
     .call-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
     .call-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; display: block; background: rgba(244,246,242,.4); transition: background .3s ease; }
-    .call-demo.is-live .call-dot { background: #5FD08A; animation: m-pulse 2s infinite; }
-    @keyframes m-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(95,208,138,.4); } 50% { box-shadow: 0 0 0 5px rgba(95,208,138,0); } }
+    .call-dot { position: relative; }
+    .call-demo.is-live .call-dot { background: #5FD08A; }
+    .call-demo.is-live .call-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #5FD08A; animation: m-pulse 2s ease-out infinite; }
+    @keyframes m-pulse { from { transform: scale(1); opacity: .5; } 80%, to { transform: scale(2.8); opacity: 0; } }
     .call-who { font-size: .9rem; color: rgba(244,246,242,.82); }
     .call-time { margin-left: auto; font-size: .8rem; color: rgba(244,246,242,.55); }
-    .call-wave { display: flex; align-items: center; gap: 3px; height: 40px; margin: 2px 0 8px; }
+    .call-wave { display: flex; align-items: center; gap: 3px; height: 40px; margin: 2px 0 8px; contain: layout style; }
+    .call-demo.is-away .call-wave i, .call-demo.is-away .call-dot::after { animation-play-state: paused; }
     .call-wave i { display: block; width: 3px; height: 100%; border-radius: 2px; background: rgba(244,246,242,.28); transform: scaleY(.2); transform-origin: center; transition: background .3s ease; }
     .call-demo.is-live .call-wave i { background: rgba(150,40,27,.85); animation: m-wave 1.3s cubic-bezier(.45,0,.55,1) infinite; animation-delay: var(--wd, 0s); }
     @keyframes m-wave { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(.95); } }
@@ -261,6 +245,7 @@
       .edit-old .strike::after { transform: scaleX(1); }
       .tr-line, .out { opacity: 1; animation: none !important; }
       .call-demo.is-live .call-wave i { animation: none !important; transform: scaleY(.5); }
+      .call-demo.is-live .call-dot::after { animation: none !important; opacity: 0; }
       .call-verdict { transition: none !important; }
     }
 
@@ -432,20 +417,19 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: #2D5F4E;
       opacity: .42;
-      --fade: linear-gradient(100deg, rgba(0,0,0,.1) 42%, #000 82%);
-      -webkit-mask: url("assets/contours.svg") 50% 40% / cover no-repeat, var(--fade);
-      -webkit-mask-composite: source-in;
-      mask: url("assets/contours.svg") 50% 40% / cover no-repeat, var(--fade);
-      mask-composite: intersect;
+      --ground: 244,246,242;
+      --lines: url("assets/contours-green.svg");
+      --fade: linear-gradient(100deg, rgba(var(--ground),.9) 42%, rgba(var(--ground),0) 82%);
+      background: var(--fade), var(--lines) 50% 40% / cover no-repeat;
     }
-    .terrain-left::before { opacity: .3; --fade: linear-gradient(195deg, #000 0%, rgba(0,0,0,.22) 34%); }
+    .terrain-left::before { opacity: .3; --fade: linear-gradient(195deg, rgba(var(--ground),0) 0%, rgba(var(--ground),.78) 34%); }
     .hero-paper::after { content: ''; position: absolute; z-index: -1; inset: auto 0 -1px; height: 201px; pointer-events: none; background: linear-gradient(rgba(244,246,242,0), #F4F6F2); }
-    .terrain-low::before { opacity: .26; --fade: linear-gradient(20deg, rgba(0,0,0,.22) 72%, #000 100%); }
-    .terrain-light::before { background: #fff; opacity: .2; }
+    .terrain-low::before { opacity: .26; --fade: linear-gradient(20deg, rgba(var(--ground),.78) 72%, rgba(var(--ground),0) 100%); }
+    .terrain-light::before { --lines: url("assets/contours-white.svg"); --ground: 31,42,36; opacity: .2; }
+    .bg-forest.terrain-light::before { --ground: 45,95,78; }
     @media (max-width: 819px) {
-      .terrain::before { opacity: .34; --fade: linear-gradient(200deg, #000 0%, rgba(0,0,0,.22) 34%); }
+      .terrain::before { opacity: .34; --fade: linear-gradient(200deg, rgba(var(--ground),0) 0%, rgba(var(--ground),.78) 34%); }
       .terrain-light::before { opacity: .16; }
     }
 
@@ -494,10 +478,18 @@
     }
     @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 28px; } }
 
+    /* ---- the hero holds still while the underline is drawn ---- */
+    html.js .hero-stage { position: sticky; top: 0; }
+    html.js .hero-hold::after { content: ''; display: block; height: 55vh; }
+    @media (prefers-reduced-motion: reduce) {
+      html.js .hero-stage { position: relative; }
+      html.js .hero-hold::after { display: none; }
+    }
+
     /* ---- motion details ---- */
     .ink-draw path { stroke: var(--accent, #96281B); }
     .btn-cta { transition: background-color .25s ease, color .25s ease; }
-    .call-wave i { border-radius: 3px; will-change: transform; }
+    .call-wave i { border-radius: 3px; }
 
     /* ============================================================
        DARK · for visitors whose device is set to dark
@@ -522,9 +514,10 @@
       :root .edit, :root .edit-row, :root .offer, :root .offer:last-child, :root .works + .aside { border-color: rgba(231,236,232,.16); }
       :root .step { border-top-color: #E7ECE8; }
       :root .step .h3::before, :root .step-free { color: var(--accent); }
-      :root .terrain::before { background: #9CC4B2; opacity: .26; }
+      :root .terrain::before { --lines: url("assets/contours-mint.svg"); --ground: 18,24,21; opacity: .26; }
       :root .terrain-left::before, :root .terrain-low::before { opacity: .2; }
-      :root .terrain-light::before { background: #fff; opacity: .14; }
+      :root .terrain-light::before { --lines: url("assets/contours-white.svg"); --ground: 13,18,16; opacity: .14; }
+      :root .bg-forest.terrain-light::before { --ground: 35,75,62; }
       :root .hero-paper::after { background: linear-gradient(rgba(18,24,21,0), #121815); }
       :root .stage-dark { background: #0D1210; }
       :root section.bg-forest { background-color: #234B3E; }
@@ -535,6 +528,8 @@
       :root .mobile-bar { background-color: #18201C; border-top-color: rgba(231,236,232,.14); }
     }
   </style>
+  <!-- compiled Tailwind classes, see README -->
+  <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
 <body class="bg-paper font-sans text-forest-dark antialiased">
 
@@ -593,7 +588,8 @@
 <main>
 
 <!-- EN - HERO -->
-<section id="hero-en" class="lang-section hero-paper terrain" data-lang="en" style="display:none;">
+<section id="hero-en" class="lang-section hero-hold" data-lang="en" style="display:none;">
+  <div class="hero-stage hero-paper terrain">
   <div class="min-h-screen flex flex-col justify-center px-5 sm:px-8 pt-28 pb-20">
     <div class="max-w-6xl mx-auto w-full">
       <h1 class="reveal ink-host hero-title">I build AI that <span class="ink-em">answers your customers</span> when you can’t, and takes the admin off your desk.</h1>
@@ -603,6 +599,7 @@
         <span>or call me on <a class="text-link" href="tel:+46704540794">070 454 07 94</a></span>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -811,7 +808,8 @@
 </section>
 
 <!-- SV - HERO -->
-<section id="hero-sv" class="lang-section hero-paper terrain" data-lang="sv">
+<section id="hero-sv" class="lang-section hero-hold" data-lang="sv">
+  <div class="hero-stage hero-paper terrain">
   <div class="min-h-screen flex flex-col justify-center px-5 sm:px-8 pt-28 pb-20">
     <div class="max-w-6xl mx-auto w-full">
       <h1 class="reveal ink-host hero-title">Jag bygger AI som <span class="ink-em">svarar dina kunder</span> när du inte kan, och tar hand om pappersarbetet.</h1>
@@ -821,6 +819,7 @@
         <span>eller ring mig på <a class="text-link" href="tel:+46704540794">070 454 07 94</a></span>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -1450,6 +1449,13 @@ window.setLang = setLang;
       run();
     }
 
+    /* the loops rest while the demo is off screen */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        root.classList.toggle('is-away', !entries[entries.length - 1].isIntersecting);
+      }).observe(root);
+    }
+
     if (replay) replay.addEventListener('click', run);
 
     document.addEventListener('motion:lang', function () {
@@ -1488,15 +1494,33 @@ window.setLang = setLang;
   };
 })(window, "https://app.cal.com/embed/embed.js", "init");
 
-Cal("init", { origin: "https://cal.com" });
-Cal("inline", {
-  elementOrSelector: "#cal-booking",
-  calLink: "yahya-shihabe/30min",
-});
-Cal("ui", {
-  theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
-  styles: { branding: { brandColor: "#2D5F4E" } },
-});
+(function () {
+  var box = document.getElementById("cal-booking"), loaded = false;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    Cal("init", { origin: "https://cal.com" });
+    Cal("inline", {
+      elementOrSelector: "#cal-booking",
+      calLink: "yahya-shihabe/30min",
+    });
+    Cal("ui", {
+      theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+      styles: { branding: { brandColor: "#2D5F4E" } },
+    });
+  }
+  if (!("IntersectionObserver" in window)) { load(); return; }
+  var near = new IntersectionObserver(function (entries) {
+    if (entries.some(function (e) { return e.isIntersecting; })) { near.disconnect(); load(); }
+  }, { rootMargin: "1500px 0px" });
+  near.observe(box);
+  /* heading for a booking button counts as interest */
+  document.querySelectorAll("#nav-cta, #final-cta, #mobile-cta").forEach(function (cta) {
+    ["pointerenter", "touchstart", "focus", "click"].forEach(function (ev) {
+      cta.addEventListener(ev, load, { passive: true, once: true });
+    });
+  });
+})();
 </script>
 
 <script>
@@ -1511,11 +1535,10 @@ Cal("ui", {
   var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- D1 · a pen draws under the underlined words ----------
-     The line follows the scroll: it starts as the page moves and is complete
-     once the visitor has scrolled about a third of the screen. The pen eases
-     towards the scroll position each frame, so a flick of the wheel draws a
-     smooth stroke instead of a jump. Scrolling back up retraces it. The page
-     itself is never held in place. */
+     The hero is sticky and its section is a little taller than the screen, so
+     it stays in place while that extra height scrolls by. The scroll itself is
+     never blocked: the line follows it, and is always complete by the time the
+     hero lets go. Scrolling back up retraces it. */
   var NS = 'http://www.w3.org/2000/svg';
   var hosts = [].slice.call(document.querySelectorAll('.ink-host'));
   var strokes = [];
@@ -1583,12 +1606,18 @@ Cal("ui", {
     });
   }
 
-  function range() { return Math.max(140, (window.innerHeight || 800) * 0.32); }
-  function readTarget() {
-    if (REDUCE) return 1;
-    var p = (window.pageYOffset || document.documentElement.scrollTop || 0) / range();
-    return p < 0 ? 0 : p > 1 ? 1 : p;
+  var hold = 1;   /* px of scroll the hero stays in place for */
+  function measure() {
+    var sec = shownHosts().map(function (h) { return h.closest('.hero-hold'); })[0];
+    var stage = sec && sec.querySelector('.hero-stage');
+    hold = stage ? Math.max(1, sec.offsetHeight - stage.offsetHeight) : 1;
   }
+  function progress() {
+    if (REDUCE) return 1;
+    return Math.min(1, Math.max(0, (window.pageYOffset || 0) / hold));
+  }
+  /* drawn a little before the hero lets go, so the finished line gets a beat */
+  function readTarget() { return Math.min(1, progress() / 0.85); }
 
   function paint(p) {
     strokes.forEach(function (st) {
@@ -1602,20 +1631,27 @@ Cal("ui", {
     });
   }
 
-  function frame() {
-    var d = target - cur;
-    cur = Math.abs(d) < 0.002 ? target : cur + d * 0.16;
+  var last = 0;
+  function frame(now) {
+    var dt = Math.min(50, last ? now - last : 16);
+    last = now;
+    target = readTarget();
+    cur += (target - cur) * (1 - Math.exp(-dt / 80));   /* same feel at 60 and 120 Hz */
+    if (Math.abs(target - cur) < 0.002) cur = target;
+    cur = Math.max(cur, progress());   /* never let go of the hero with a half-drawn line */
     paint(cur);
-    if (cur !== target) requestAnimationFrame(frame); else ticking = false;
+    if (cur !== target) requestAnimationFrame(frame); else { ticking = false; last = 0; }
   }
   function onScroll() {
-    target = readTarget();
-    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+    if (!strokes.length || ticking || readTarget() === cur) return;
+    ticking = true;
+    requestAnimationFrame(frame);
   }
 
   function rebuild() {
     strokes = [];
     shownHosts().forEach(buildInk);
+    measure();
     paint(cur);
   }
 

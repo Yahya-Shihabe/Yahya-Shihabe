@@ -37,11 +37,21 @@ robots.txt      allow all, absolute sitemap URL
 sitemap.xml     both language URLs, with hreflang alternates
 og.png          1200x630 social card
 favicon.svg     Y mark
-assets/         portrait, two demo screenshots, contours.svg (the map-line background)
+assets/         portrait, two demo screenshots, contours-*.svg (the map-line background),
+                the font, and tailwind.css (generated, see below)
+tailwind.*      config and input for tailwind.css
+_headers        cache times for Cloudflare Pages
 ```
 
-No build step, no framework, no runtime dependencies. Styling is Tailwind (CDN) with
-Familjen Grotesk from Google Fonts, plus a small block of custom CSS in `index.html`.
+No framework. Styling is a small block of custom CSS in `index.html` plus the Tailwind
+classes the page uses, compiled to `assets/tailwind.css`. Familjen Grotesk is self-hosted.
+
+**After adding or changing a Tailwind class in `index.html`, rebuild and commit the CSS.**
+A new class has no effect until you do:
+
+```bash
+npx tailwindcss@3 -i tailwind.input.css -o assets/tailwind.css --minify
+```
 
 ## Featured projects
 
