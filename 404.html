@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Page not found | Yahya Shihabe</title>
+  <title>Sidan finns inte | Yahya Shihabe</title>
   <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="darkreader-lock" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F7F2EA;
+      --paper: #F4F6F2;
       --forest: #2D5F4E;
       --forest-dark: #1F2A24;
-      --terracotta: #C77A4A;
-      --muted: #5C6660;
+      --muted: #4B5650;
     }
     * { box-sizing: border-box; }
     body {
@@ -22,26 +24,14 @@
       align-items: center;
       justify-content: center;
       padding: 2rem 1.5rem;
-      background: var(--cream);
+      background: var(--paper);
       color: var(--forest-dark);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: "Familjen Grotesk", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     main { max-width: 34rem; }
-    .mark {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: var(--forest);
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-weight: 700; font-size: 0.9rem;
-      margin-bottom: 2.5rem;
-    }
-    .eyebrow {
-      font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--terracotta); font-weight: 600; margin: 0 0 1rem;
-    }
     h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 600; font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 700; font-size: clamp(2rem, 6vw, 3rem);
       line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 1.25rem;
     }
     p { color: var(--muted); line-height: 1.65; font-size: 1.0625rem; margin: 0 0 2rem; }
@@ -50,7 +40,7 @@
       display: inline-flex; align-items: center; gap: 0.4rem;
       background: var(--forest); color: #fff; text-decoration: none;
       font-weight: 600; font-size: 0.9375rem;
-      padding: 0.85rem 1.6rem; border-radius: 9999px;
+      padding: 0.85rem 1.6rem; border-radius: 5px;
     }
     .btn:hover { background: var(--forest-dark); }
     .link {
@@ -60,24 +50,25 @@
     .link:hover { text-decoration: underline; }
     .rule { height: 1px; background: rgba(45,95,78,0.15); margin: 2.5rem 0 1.5rem; }
     .small { font-size: 0.8125rem; color: var(--muted); margin: 0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #121815; --forest-dark: #E7ECE8; --muted: #AEB9B2; }
+      .btn { background: #3B7A64; } .link { color: #9CC4B2; } .rule { background: rgba(231,236,232,.16); }
+    }
   </style>
 </head>
 <body>
   <main>
-    <div class="mark" aria-hidden="true">YS</div>
-    <p class="eyebrow">404</p>
-    <h1>That page isn't here.</h1>
+    <h1>Sidan finns inte.</h1>
     <p>
-      The link is old, or typed slightly wrong. Nothing is broken on your side.
-      Start from the front page, or book a call if you came here for something specific.
+      Länken är gammal eller felskriven. Börja om från startsidan, eller ring mig på
+      070&nbsp;454&nbsp;07&nbsp;94 om du letade efter något särskilt.
     </p>
+    <p lang="en">That page isn’t here. The link is old or has a typo in it.</p>
     <div class="actions">
-      <a class="btn" href="/">Back to the site</a>
-      <a class="link" href="/#boka">Book a call</a>
-      <a class="link" href="mailto:yahya.shehabi1@gmail.com">Email me</a>
+      <a class="btn" href="/">Till startsidan</a>
+      <a class="link" href="/#boka">Boka samtal</a>
+      <a class="link" href="mailto:yahya.shehabi1@gmail.com">Mejla mig</a>
     </div>
-    <div class="rule"></div>
-    <p class="small">Yahya Shihabe, AI consultant, Sweden.</p>
   </main>
 </body>
 </html>

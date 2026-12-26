@@ -1,7 +1,7 @@
 # yahya-shihabe.pages.dev
 
 Personal site for Yahya Shihabe, AI consultant in Sweden. One static page, bilingual
-(English / Swedish), positioned at small Swedish businesses that lose enquiries and do
+(Swedish by default, English at `/?lang=en`), positioned at small Swedish businesses that lose enquiries and do
 their admin by hand.
 
 Live site: [yahya-shihabe.pages.dev](https://yahya-shihabe.pages.dev)
@@ -10,18 +10,23 @@ Live site: [yahya-shihabe.pages.dev](https://yahya-shihabe.pages.dev)
 
 ## What is on the page
 
-| Section | English | Swedish |
+| Section | Swedish | English |
 |---|---|---|
-| Hero | Outcome first: answers every enquiry, takes the admin off your desk | same |
-| Selected work | Two live builds, public source | samma |
-| Services | Four fixed-scope offers | fyra tjänster |
-| How I work | Diagnose, scope, build, hand over | diagnos, omfattning, bygge, överlämning |
-| About | Who, how, what you get | om mig |
-| Contact + booking | Cal.com inline embed | boka |
+| Hero | Svarar dina kunder när du inte kan, tar hand om pappersarbetet | Answers your customers when you can't, takes the admin off your desk |
+| Correction | Tre saker dina kunder ska slippa höra | Three things your customers shouldn't have to hear |
+| Work | Två demos att testa | Two demos to try |
+| The call | Ett påhittat kvällssamtal, tydligt märkt som exempel | A scripted evening call, labelled as an example |
+| Services | Fyra saker jag kan ta över | Four things I can take off your hands |
+| How I work | Fyra steg, alla synliga | Four steps, all visible |
+| About | Hej, jag heter Yahya | Hi, I'm Yahya |
+| Contact + booking | En halvtimme, gratis + Cal.com | Half an hour, free + Cal.com |
 
-A language toggle (EN / SV) swaps the sections, nav labels, CTAs and the page metadata.
-Swedish is also reachable directly at `/?lang=sv`, which the canonical and `hreflang` tags
-point at.
+A language toggle (SV / EN) crossfades the sections and swaps the nav labels, CTAs and the
+page metadata. English is reachable directly at `/?lang=en`, which the canonical and
+`hreflang` tags point at. Old `/?lang=sv` links still open the Swedish page.
+
+The page has its own dark mode (`prefers-color-scheme`) and asks browsers and Dark Reader
+not to recolour it. Motion respects `prefers-reduced-motion`.
 
 ## Files
 
@@ -31,12 +36,12 @@ index.html      the whole site: markup, styles, i18n, Cal.com embed
 robots.txt      allow all, absolute sitemap URL
 sitemap.xml     both language URLs, with hreflang alternates
 og.png          1200x630 social card
-favicon.svg     YS monogram
-assets/         portrait (yahya.jpg) and the Hermes Agent lockup
+favicon.svg     Y mark
+assets/         portrait, two demo screenshots, contours.svg (the map-line background)
 ```
 
 No build step, no framework, no runtime dependencies. Styling is Tailwind (CDN) with
-Fraunces and Inter from Google Fonts, plus a small block of custom CSS in `index.html`.
+Familjen Grotesk from Google Fonts, plus a small block of custom CSS in `index.html`.
 
 ## Featured projects
 
